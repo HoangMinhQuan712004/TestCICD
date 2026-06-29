@@ -1,0 +1,30 @@
+name: Deploy MISA QTSX to VPS
+
+on:
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            # Đi vào thư mục dự án trên VPS
+            cd /var/www/misa-qtsx
+            
+            # Lấy code mới nhất
+            git pull
+            
+            # Build và chạy lại các container
+            docker compose down
+            docker compose up --build -d
