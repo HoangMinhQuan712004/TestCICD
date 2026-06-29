@@ -1,0 +1,157 @@
+.form-body {
+  padding: 8px 0;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.upload-cv-area {
+  border: 1px dashed #A7F3D0;
+  background-color: #F0FDF4;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-cv-area:hover,
+.upload-cv-area.is-dragover {
+  border-color: #10B981;
+  background-color: #ECFDF5;
+}
+
+.upload-text {
+  color: #3B82F6;
+  font-weight: 500;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.upload-sub {
+  color: #6B7280;
+  font-size: 12px;
+}
+
+.form-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4B5563;
+  margin: 24px 0 12px 0;
+  text-transform: uppercase;
+}
+
+.form-section-header {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4B5563;
+  margin: 24px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E5E7EB;
+  text-transform: uppercase;
+}
+
+.form-row-main {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.avatar-upload-col {
+  width: 80px;
+}
+
+.avatar-placeholder {
+  width: 80px;
+  height: 80px;
+  border: 1px dashed #D1D5DB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9CA3AF;
+  background: #F9FAFB;
+  font-size: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.btn-link-action {
+  background: none;
+  border: none;
+  color: #3B82F6;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkbox-group label {
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.modal-footer-custom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-cancel-link {
+  background: none;
+  border: none;
+  color: #4B5563;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+.btn-save-misa {
+  background: #2563EB;
+  color: white;
+  border: none;
+  padding: 8px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-save-misa:hover {
+  background: #1D4ED8;
+}
+
+.btn-more-dots {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #D1D5DB;
+  background: #F9FAFB;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  cursor: pointer;
+}
+
+.experience-group, .section-group {
+  margin-top: 12px;
+}

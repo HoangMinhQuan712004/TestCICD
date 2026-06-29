@@ -1,0 +1,461 @@
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: flex-start; /* Thay vì center để không bị dính header quá mức */
+    justify-content: center;
+    z-index: 10001; /* Đảm bảo cao hơn sidebar/header */
+    padding-top: 60px; /* Tạo khoảng cách với top */
+    backdrop-filter: blur(2px);
+}
+
+/* Modal Container - Smaller & Premium */
+.modal-container {
+    background: #fff;
+    width: 550px;
+    /* Thu gọn chiều rộng */
+    max-height: 90vh;
+    border-radius: 12px;
+    /* Bo góc mềm mại hơn */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Modal Header */
+.modal-header {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.modal-close {
+    cursor: pointer;
+    font-size: 18px;
+    color: #9CA3AF;
+    transition: all 0.2s;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.modal-close:hover {
+    background: #F3F4F6;
+    color: #111827;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Upload CV Area - Premium Look */
+.upload-cv-area {
+    border: 1px dashed #BFDBFE;
+    background-color: #EFF6FF;
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    margin-bottom: 24px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.upload-cv-area:hover,
+.upload-cv-area.dragover {
+    border-color: #3B82F6 !important;
+    background-color: #DBEAFE !important;
+}
+
+.btn-remove-row,
+.btn-remove-exp,
+.btn-remove-edu {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #FEE2E2;
+    color: #EF4444;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.error-message {
+    color: #EF4444;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+}
+
+.form-control.invalid {
+    border-color: #EF4444 !important;
+    background-color: #FEF2F2 !important;
+}
+
+.form-control.invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.btn-remove-row:hover,
+.btn-remove-exp:hover,
+.btn-remove-edu:hover {
+    background: #FECACA;
+    color: #DC2626;
+    transform: scale(1.1);
+}
+
+/* Ensure items are relative for positioning remove button */
+.exp-item,
+.edu-item {
+    position: relative;
+}
+
+.upload-text {
+    color: #2563EB;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.upload-subtext {
+    font-size: 12px;
+    color: #6B7280;
+    line-height: 1.5;
+}
+
+/* Form Layout Content */
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row-main {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.avatar-upload-col {
+    width: 80px;
+}
+
+.avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    border: 1px dashed #D1D5DB;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9CA3AF;
+    background: #F9FAFB;
+    font-size: 12px;
+}
+
+.main-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-control {
+    height: 38px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-size: 14px;
+    transition: all 0.2s;
+    outline: none;
+    width: 100%;
+}
+
+.form-control:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-row>.form-group {
+    flex: 1;
+}
+
+/* Custom Select Dropdown UI */
+.custom-select {
+    height: 38px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #1F2937;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.custom-select:hover {
+    border-color: #9CA3AF;
+}
+
+.select-selected {
+    color: #4B5563;
+}
+
+.custom-select i {
+    color: #9CA3AF;
+    font-size: 12px;
+}
+
+/* Selection list logic */
+.select-wrapper {
+    position: relative;
+}
+
+.dropdown-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    padding: 4px;
+}
+
+.select-wrapper.show .dropdown-list {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #EFF6FF;
+    color: #2563EB;
+}
+
+/* Section Header */
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    padding-top: 16px;
+    border-top: 1px solid #F3F4F6;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+/* Buttons and Links */
+.btn-link-action {
+    background: none;
+    border: none;
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+}
+
+.btn-link-action:hover {
+    color: #1D4ED8;
+}
+
+/* Modal Footer - Premium Fix */
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #F3F4F6;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: #fff;
+    gap: 12px;
+}
+
+.btn-cancel {
+    background: #fdfdfd;
+    border: 1px solid #D1D5DB;
+    color: #374151;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+    background: #F9FAFB;
+}
+
+/* Premium Buttons */
+.btn-save {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: white;
+    padding: 10px 28px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2), 0 2px 4px -2px rgba(37, 99, 235, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-save:hover {
+    background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -4px rgba(37, 99, 235, 0.2);
+    transform: translateY(-1px);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px -1px rgba(37, 99, 235, 0.2);
+}
+
+.btn-cancel {
+    background: white;
+    color: #4B5563;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: 1px solid #D1D5DB;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-cancel:hover {
+    background: #F9FAFB;
+    border-color: #9CA3AF;
+    color: #111827;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Remove old/redundant classes if any */
+.btn-save-main {
+    display: none;
+}
+
+/* Additional layout classes */
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-more-dots,
+.btn-add-plus {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #D1D5DB;
+    background: #F9FAFB;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6B7280;
+    cursor: pointer;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    pointer-events: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.checkbox-group label {
+    font-size: 13px;
+    color: #4B5563;
+    cursor: pointer;
+}

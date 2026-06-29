@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Exception" xml:space="preserve">
+    <value>có lỗi xảy ra vui lòng liên hệ Misa</value>
+  </data>
+
+  <!-- Lỗi chung -->
+  <data name="Error_General" xml:space="preserve">
+    <value>Có lỗi xảy ra, vui lòng thử lại sau.</value>
+  </data>
+  <data name="Error_Duplicate" xml:space="preserve">
+    <value>Dữ liệu bị trùng, vui lòng kiểm tra lại.</value>
+  </data>
+
+  <!-- Validation model (dùng {0} = tên field) -->
+  <data name="Validation_InvalidInput" xml:space="preserve">
+    <value>Dữ liệu đầu vào không hợp lệ.</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>{0} là trường bắt buộc.</value>
+  </data>
+  <data name="Validation_WrongType" xml:space="preserve">
+    <value>{0} không đúng kiểu dữ liệu.</value>
+  </data>
+  <data name="Validation_MaxLength" xml:space="preserve">
+    <value>{0} vượt quá độ dài tối đa cho phép.</value>
+  </data>
+  <data name="Validation_OutOfRange" xml:space="preserve">
+    <value>{0} nằm ngoài khoảng giá trị hợp lệ.</value>
+  </data>
+  <data name="Validation_InvalidEmail" xml:space="preserve">
+    <value>{0} không đúng định dạng email.</value>
+  </data>
+  <data name="Validation_InvalidEmailSimple" xml:space="preserve">
+    <value>Email không hợp lệ.</value>
+  </data>
+  <data name="Validation_InvalidPhone" xml:space="preserve">
+    <value>Số điện thoại không hợp lệ. Vui lòng nhập từ 9-11 chữ số.</value>
+  </data>
+  <data name="Validation_InvalidValue" xml:space="preserve">
+    <value>Giá trị của {0} không hợp lệ.</value>
+  </data>
+
+  <!-- Dùng chung -->
+  <data name="Common_InvalidIdList" xml:space="preserve">
+    <value>Danh sách ID không hợp lệ.</value>
+  </data>
+
+  <!-- Ca làm việc -->
+  <data name="WorkShift_IdMismatch" xml:space="preserve">
+    <value>WorkShiftId trong body không khớp với id trên URL.</value>
+  </data>
+  <data name="WorkShift_NotFoundForUpdate" xml:space="preserve">
+    <value>Không tìm thấy ca làm việc để cập nhật.</value>
+  </data>
+  <data name="WorkShift_UpdateSuccess" xml:space="preserve">
+    <value>Cập nhật ca làm việc thành công.</value>
+  </data>
+  <data name="WorkShift_NotFoundForDelete" xml:space="preserve">
+    <value>Không tìm thấy ca làm việc để xóa.</value>
+  </data>
+  <data name="WorkShift_BulkDeleteSuccess" xml:space="preserve">
+    <value>Đã xóa {0} ca làm việc.</value>
+  </data>
+  <data name="WorkShift_BulkApplySuccess" xml:space="preserve">
+    <value>Đã áp dụng {0} ca làm việc.</value>
+  </data>
+  <data name="WorkShift_BulkStopSuccess" xml:space="preserve">
+    <value>Đã ngừng áp dụng {0} ca làm việc.</value>
+  </data>
+  <data name="WorkShift_StatusActive" xml:space="preserve">
+    <value>Đang áp dụng</value>
+  </data>
+  <data name="WorkShift_StatusInactive" xml:space="preserve">
+    <value>Ngừng áp dụng</value>
+  </data>
+
+  <!-- Export Excel — Ca làm việc -->
+  <data name="WorkShift_ExportSheetName" xml:space="preserve">
+    <value>Danh sách Ca làm việc</value>
+  </data>
+  <data name="WorkShift_ExportFileName" xml:space="preserve">
+    <value>Danh_sach_ca_lam_viec.xlsx</value>
+  </data>
+  <data name="WorkShift_ExportHeader_ShiftCode" xml:space="preserve">
+    <value>Mã ca</value>
+  </data>
+  <data name="WorkShift_ExportHeader_ShiftName" xml:space="preserve">
+    <value>Tên ca</value>
+  </data>
+  <data name="WorkShift_ExportHeader_StartTime" xml:space="preserve">
+    <value>Giờ vào ca</value>
+  </data>
+  <data name="WorkShift_ExportHeader_EndTime" xml:space="preserve">
+    <value>Giờ hết ca</value>
+  </data>
+  <data name="WorkShift_ExportHeader_BreakStartTime" xml:space="preserve">
+    <value>Bắt đầu nghỉ</value>
+  </data>
+  <data name="WorkShift_ExportHeader_BreakEndTime" xml:space="preserve">
+    <value>Kết thúc nghỉ</value>
+  </data>
+  <data name="WorkShift_ExportHeader_WorkingHours" xml:space="preserve">
+    <value>Thời gian làm việc (giờ)</value>
+  </data>
+  <data name="WorkShift_ExportHeader_BreakHours" xml:space="preserve">
+    <value>Thời gian nghỉ (giờ)</value>
+  </data>
+  <data name="WorkShift_ExportHeader_Description" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="WorkShift_ExportHeader_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="WorkShift_ExportHeader_CreatedDate" xml:space="preserve">
+    <value>Ngày tạo</value>
+  </data>
+  <data name="WorkShift_ExportHeader_CreatedBy" xml:space="preserve">
+    <value>Người tạo</value>
+  </data>
+  <data name="WorkShift_ExportHeader_ModifiedDate" xml:space="preserve">
+    <value>Ngày sửa</value>
+  </data>
+  <data name="WorkShift_ExportHeader_ModifiedBy" xml:space="preserve">
+    <value>Người sửa</value>
+  </data>
+</root>

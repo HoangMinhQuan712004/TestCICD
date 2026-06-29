@@ -1,0 +1,373 @@
+/* Table Styles - Employee Section */
+.table-container {
+    background: #fff;
+    border-radius: 0 0 8px 8px;
+    /* Bo góc dưới */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E5E7EB;
+    border-top: none;
+    max-height: calc(100vh - 220px);
+    /* Tăng chiều cao bảng */
+    /* Chiều cao tối đa của bảng */
+    display: flex;
+    flex-direction: column;
+}
+
+.table-scroll-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+/* Toolbar - Search AI & Actions */
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    margin-top: 16px;
+}
+
+.ai-search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    padding: 0 10px;
+    width: 260px;
+    height: 32px;
+    transition: border-color 0.2s;
+}
+
+.ai-search-box:focus-within {
+    border-color: #1D8CF8;
+}
+
+.ai-icon {
+    font-size: 14px;
+    background: linear-gradient(45deg, #1D8CF8, #00D2FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-right: 8px;
+}
+
+.ai-search-box input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    width: 100%;
+    color: #1F2937;
+    background: transparent;
+}
+
+.ai-search-box input::placeholder {
+    color: #9CA3AF;
+}
+
+.toolbar-right {
+    display: flex;
+    gap: 8px;
+}
+
+/* Bulk Action Bar Inline */
+.bulk-action-bar-inline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    height: 32px;
+    background: #E0F2FE;
+    border-radius: 4px;
+    border: 1px solid #BAE6FD;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.bulk-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.bulk-left span {
+    color: #1F2937;
+}
+
+.btn-link-action {
+    color: #1D8CF8;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-link-action:hover {
+    text-decoration: underline;
+}
+
+.btn-bulk-unselect-text {
+    color: #EF4444;
+}
+
+.btn-bulk-unselect-text:hover {
+    color: #DC2626;
+    text-decoration: underline;
+}
+
+.btn-bulk-inactive-text {
+    color: #EF4444;
+}
+
+.btn-bulk-inactive-text:hover {
+    color: #DC2626;
+    text-decoration: underline;
+}
+
+.btn-bulk-delete-text {
+    color: #EF4444;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-bulk-delete-text:hover {
+    color: #DC2626;
+    text-decoration: underline;
+}
+
+tr.selected-row {
+    background-color: #F0F9FF;
+}
+
+.toolbar-right .icon-button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4B5563;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toolbar-right .icon-button:hover {
+    background: #F9FAFB;
+    color: #1D8CF8;
+    border-color: #1D8CF8;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    /* Cần cho sticky header */
+    border-spacing: 0;
+    font-size: 14px;
+}
+
+th {
+    background-color: #F9FAFB;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #F3F4F6;
+    position: sticky;
+    /* Cố định tiêu đề */
+    top: 0;
+    z-index: 10;
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #F3F4F6;
+    color: #4B5563;
+    white-space: nowrap;
+}
+
+tr:hover {
+    background-color: #F0F7FF;
+}
+
+/* Avatar Badge */
+.avatar-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+/* Tooltip & Ellipsis */
+.ellipsis-cell {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.tooltip {
+    position: relative;
+    cursor: pointer;
+}
+
+.tooltip::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1F2937;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    z-index: 2000;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Custom Table Controls */
+.pagination-container {
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #E5E7EB;
+    font-size: 13px;
+    color: #6B7280;
+    position: sticky;
+    /* Cố định */
+    bottom: 0;
+    background: #fff;
+    z-index: 10;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-btn {
+    padding: 4px 8px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Action Buttons */
+.btn-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 36px;
+}
+
+.btn-secondary {
+    background: #fff;
+    border: 1px solid #D1D5DB;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    border-color: #1D8CF8;
+    color: #1D8CF8;
+}
+
+.btn-primary {
+    background: #1D8CF8;
+    border: 1px solid #1D8CF8;
+    color: #fff;
+    padding-right: 8px;
+}
+
+.btn-primary:hover {
+    background: #0D74D7;
+    box-shadow: 0 4px 12px rgba(29, 140, 248, 0.3);
+}
+
+.btn-primary .divider {
+    width: 1px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 8px;
+}
+
+/* Action Icons in Table Row */
+.action-column {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-column i {
+    cursor: pointer;
+    color: #9CA3AF;
+    transition: color 0.2s;
+    font-size: 14px;
+}
+
+.action-column i:hover {
+    color: #1F2937;
+}
+
+.action-column .star-icon {
+    visibility: visible;
+}
+
+.action-column .edit-btn,
+.action-column .delete-btn {
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+tr:hover .action-column .edit-btn,
+tr:hover .action-column .delete-btn {
+    visibility: visible;
+    opacity: 1;
+}
+
+.action-column .delete-btn:hover {
+    color: #EF4444;
+}

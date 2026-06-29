@@ -1,0 +1,93 @@
+.rating-stars { display: flex; gap: 2px; color: #ccc; }
+.rating-stars i.active { color: #f1c40f; }
+.status-badge { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.status-column {
+  position: relative;
+  min-width: 160px;
+}
+.row-actions {
+  display: none;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  gap: 16px;
+  z-index: 20;
+}
+.hover-row:hover .row-actions {
+  display: flex;
+  align-items: center;
+}
+.edit-icon { color: #3b82f6; cursor: pointer; font-size: 14px; transition: transform 0.2s; }
+.delete-icon { color: #ef4444; cursor: pointer; font-size: 14px; transition: transform 0.2s; }
+.edit-icon:hover, .delete-icon:hover { transform: scale(1.2); }
+#candidate-table th { white-space: nowrap; }
+.hover-row:hover { background-color: #f9fafb !important; }
+.column-filter-panel {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.filter-apply-btn {
+  background: #2563EB;
+  color: white;
+  border-color: #2563EB;
+}
+
+.absolute-filter {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  margin-top: 8px;
+  padding: 16px;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px;
+}
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.filter-item label {
+  font-size: 12px;
+  color: #4B5563;
+  font-weight: 600;
+}
+.filter-item select,
+.filter-item input {
+  height: 32px;
+  border: 1px solid #D1D5DB;
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 13px;
+  background-color: white;
+  outline: none;
+}
+.filter-item select:focus,
+.filter-item input:focus {
+  border-color: #2563EB;
+}
+.filter-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #E5E7EB;
+  padding-top: 12px;
+}

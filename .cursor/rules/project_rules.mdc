@@ -1,0 +1,159 @@
+# PROJECT RULES — AMIS Quản Trị Sản Xuất
+
+## Role
+Bạn là senior fullstack developer.
+
+## Module Target
+Xây dựng module "Ca làm việc" cho hệ thống AMIS Quản trị sản xuất.
+
+---
+
+## STACK
+
+### Frontend
+- Vue 3 + Composition API
+- Vite
+- Pinia
+- Vue Router
+- Axios
+
+### Backend
+- ASP.NET Core Web API (.NET 8) — HIỆN TẠI dùng .NET 8 + Dapper + MySQL
+- Kiến trúc phân tầng: API → BL → DL → Common
+- BaseDL<T> dùng convention: tên bảng = {TypeName}s, khóa chính = {TypeName}Id
+- CheckDuplicate attribute để mark field cần check trùng
+- Searchable attribute để mark field tìm kiếm full-text
+- GlobalExceptionMiddleware bắt lỗi toàn cục
+- DI đăng ký Generic trước, override cụ thể sau (ví dụ: BLCustomer override BaseBL<Customer>)
+
+### Database
+- Hiện tại: MySQL + Dapper (convention-based, không dùng EF Core)
+
+### UI
+- Responsive
+- Theo style AMIS (MISA)
+- Sidebar collapse/expand, lưu trạng thái localStorage
+- Toast message
+- Tooltip đầy đủ cho icon/button
+
+---
+
+## DATABASE — Table: WorkShifts
+
+| Field           | Type              | Constraint               |
+|----------------|-------------------|--------------------------|
+| WorkShiftId    | Guid (CHAR 36)    | PK                       |
+| ShiftCode      | nvarchar(20)      | unique, required         |
+| ShiftName      | nvarchar(50)      | required                 |
+| StartTime      | TIME              | required                 |
+| EndTime        | TIME              | required                 |
+| BreakStartTime | TIME              | nullable                 |
+| BreakEndTime   | TIME              | nullable                 |
+| WorkingHours   | float             | auto-calculated          |
+| BreakHours     | float             | auto-calculated          |
+| Description    | nvarchar(255)     | optional                 |
+| Status         | int               | 1=active, 0=inactive     |
+| CreatedDate    | datetime          |                          |
+| ModifiedDate   | datetime          |                          |
+
+---
+
+## BUSINESS RULES
+
+### Danh sách
+- Pagination
+- Search (full-text trên ShiftCode, ShiftName)
+- Column filter
+- Multi select
+- Bulk active/inactive/delete
+- Confirm trước khi delete
+
+### Form thêm/sửa
+Required: ShiftCode, ShiftName, StartTime, EndTime
+Validate:
+- ShiftCode unique (CheckDuplicate)
+- ShiftCode max 20 chars
+- ShiftName max 50 chars
+
+### Tự động tính
+- BreakHours = BreakEndTime - BreakStartTime
+- WorkingHours = (EndTime - StartTime) - BreakHours
+
+### Keyboard
+- Tab navigation full form
+
+### Detail screen
+Actions: Edit, Duplicate, Active/Inactive, Delete
+Duplicate: copy tất cả trừ ShiftCode
+
+### Chức năng chưa làm
+Show toast: "Tính năng đang trong quá trình phát triển"
+
+---
+
+## API REQUIREMENTS
+
+Endpoints:
+- GET    /api/WorkShifts
+- GET    /api/WorkShifts/paged
+- GET    /api/WorkShifts/{id}
+- POST   /api/WorkShifts
+- PUT    /api/WorkShifts/{id}
+- DELETE /api/WorkShifts/{id}
+- POST   /api/WorkShifts/bulk-delete
+- POST   /api/WorkShifts/bulk-status
+
+---
+
+## KIẾN TRÚC BASE (KHÔNG THAY ĐỔI)
+
+```
+Controller (BaseController<T>) 
+  └─> IBaseBL<T> / BaseBL<T>
+        └─> IBaseDL<T> / BaseDL<T>
+              └─> MySQL + Dapper
+```
+
+### Thêm module mới theo pattern:
+1. Common: Thêm Model class (kế thừa BaseEntity, dùng DataAnnotations)
+2. DL: Nếu cần logic đặc biệt → tạo IWorkShiftDL + WorkShiftDL : BaseDL<WorkShift>
+3. BL: Tạo IWorkShiftBL + WorkShiftBL : BaseBL<WorkShift> (override BulkDelete, BulkStatus)
+4. API: Tạo WorkShiftsController : BaseController<WorkShift>
+5. Program.cs: Đăng ký DI
+
+### Quy ước đặt tên
+- Table: WorkShifts
+- PK: WorkShiftId
+- Attribute [CheckDuplicate] cho ShiftCode
+- Attribute [Searchable] cho ShiftCode, ShiftName
+
+---
+
+## FRONTEND REQUIREMENTS
+
+Generate:
+- Layout (Sidebar + Header)
+- DataTable với pagination, search, column filter
+- Form modal (add/edit)
+- Confirm dialog
+- Toast notification
+- Reusable components
+- Pinia store: useWorkShiftStore
+- Service: workShifts.js (axios)
+
+---
+
+## OUTPUT FORMAT
+
+1. SQL script
+2. Backend code (theo thứ tự: Common → DL → BL → API)
+3. Frontend code
+4. API integration
+5. Run instructions
+
+## IMPORTANT
+- Code clean architecture
+- Reusable component
+- Naming convention consistent
+- Generate complete runnable code
+- Split output by file

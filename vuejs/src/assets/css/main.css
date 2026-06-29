@@ -1,0 +1,12 @@
+@import './style.css';
+@import './employee.css';
+@import './layout.css';
+@import './common.css';
+@import './page/form.css';
+
+/* Custom Vue adjustments */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

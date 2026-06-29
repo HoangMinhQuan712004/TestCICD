@@ -1,0 +1,372 @@
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    /* Hiện khi nhấn nút Thêm ứng viên */
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Modal Container */
+.modal-container {
+    background: #fff;
+    width: 640px;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Modal Header */
+.modal-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+}
+
+.modal-close {
+    cursor: pointer;
+    font-size: 20px;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: #ef4444;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Upload CV Area */
+.upload-cv-area {
+    border: 1px dashed #2b6cb0;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.upload-text {
+    color: #3b82f6;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.upload-subtext {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Form Content Styles */
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row-main {
+    display: flex;
+    gap: 20px;
+}
+
+.avatar-upload-col {
+    width: 100px;
+}
+
+.avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    border: 1px dashed #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    background: #fdfdfd;
+}
+
+.main-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.dropdown-type {
+    margin-left: auto;
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.form-control {
+    height: 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0 12px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row>.form-group {
+    flex: 1;
+}
+
+/* Custom Select Dropdown UI */
+.custom-select {
+    height: 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #94a3b8;
+    background: #fff;
+    cursor: pointer;
+}
+
+.custom-select.disabled {
+    background: #f8fafc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Custom Dropdown List */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+
+/* Hiển thị khi có class show */
+.select-wrapper.show .dropdown-list {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #334155;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f5f9;
+    color: #3b82f6;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.btn-more-dots,
+.btn-add-plus,
+.btn-more-arrow {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #555;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+}
+
+.input-with-icon .form-control {
+    width: 100%;
+    padding-right: 36px;
+}
+
+.input-with-icon i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+/* Section Divider */
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    padding-top: 12px;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 8px;
+    margin-top: 8px;
+}
+
+.dot-label {
+    font-size: 18px;
+    color: #94a3b8;
+    margin-right: 4px;
+}
+
+.btn-link-action {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 8px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.checkbox-group label {
+    font-size: 14px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+/* Modal Footer */
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #f2f2f2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: #f8fafc;
+    gap: 20px;
+}
+
+.btn-cancel {
+    background: none;
+    border: none;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-save {
+    background-color: #2b6cb0;
+    color: white;
+    padding: 8px 32px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #1e4e8c;
+}
+
+/* Member Dropdown Styles */
+.member-item:hover {
+    background-color: #F3F4F6 !important;
+}
+
+.member-item:hover .member-name {
+    color: #3B82F6 !important;
+}
+
+.add-new-member button:hover {
+    background-color: #EFF6FF !important;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 720px) {
+    .modal-container {
+        width: 95%;
+    }
+}

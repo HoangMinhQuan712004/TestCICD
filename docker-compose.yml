@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: misa_postgres_db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=Misa_taichinh
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=root
+    volumes:
+      - misa_pgdata:/var/lib/postgresql/data
+      - ./db-init/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build:
+      context: ./Misa.Web.API
+      dockerfile: Dockerfile
+    container_name: misa_backend_api
+    restart: always
+    ports:
+      - "5016:5016"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=Misa_taichinh;Username=postgres;Password=root;
+
+  frontend:
+    build:
+      context: ./vuejs
+      dockerfile: Dockerfile
+    container_name: misa_frontend_web
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  misa_pgdata:

@@ -1,0 +1,475 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #1890FF;
+    --sidebar-bg: #111827;
+    --sidebar-active: #00b594;
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --text-sidebar: #c8d0dc;
+    --header-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(0, 0, 0, 0.06);
+    --sidebar-width: 220px;
+    --header-height: 48px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8FAFC;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Sidebar — styled in TheSidebar.vue scoped */
+.sidebar {
+    overflow: hidden;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    padding-top: var(--header-height);
+    background: #f5f7fa;
+    position: relative;
+}
+
+.main-content.collapsed-sidebar {
+    margin-left: 52px;
+    width: calc(100% - 52px);
+}
+
+.header {
+    height: var(--header-height);
+    background: var(--header-bg);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+}
+
+.navbar-bg {
+    background-image: url('../images/tuyendung.png');
+    background-size: cover;
+    background-position: left center;
+    padding: 0 24px 0 32px;
+    /* Đẩy nội dung vào trong một chút */
+    height: var(--header-height);
+    margin-left: -32px;
+    /* Khớp sát lề trái của Header padding */
+    display: flex;
+    align-items: center;
+}
+
+.app-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-wrapper span {
+    font-weight: 700;
+    font-size: 18px;
+    color: #1F2937;
+}
+
+.search-box {
+    background-color: #F1F5F9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    width: 480px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.search-box:focus-within {
+    background-color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(24, 144, 255, 0.1);
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    margin-left: 12px;
+    font-size: 14px;
+    width: 100%;
+    color: var(--text-primary);
+}
+
+.header-left .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: #0078FF;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.app-trigger i.fa-th {
+    color: #555;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-button {
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.2s;
+    font-size: 18px;
+}
+
+.icon-button:hover {
+    background-color: #F1F5F9;
+    color: var(--primary-color);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #EF4444;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+
+.profile-container {
+    margin-left: 12px;
+    padding: 4px;
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+.profile-container:hover {
+    background-color: #F1F5F9;
+}
+
+.profile-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Content Sections */
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* ===== Toast Notification ===== */
+#toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 260px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    font-size: 14px;
+    font-weight: 500;
+    color: #1F2937;
+    border-left: 4px solid #10B981;
+    pointer-events: all;
+    animation: toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.toast.toast-error {
+    border-left-color: #EF4444;
+}
+
+.toast.toast-warning {
+    border-left-color: #F59E0B;
+}
+
+.toast.toast-success {
+    border-left-color: #10B981;
+}
+
+.toast .toast-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.toast.toast-success .toast-icon {
+    color: #10B981;
+}
+
+.toast.toast-error .toast-icon {
+    color: #EF4444;
+}
+
+.toast.toast-warning .toast-icon {
+    color: #F59E0B;
+}
+
+.toast.toast-hide {
+    animation: toast-out 0.3s ease forwards;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+/* ===== QTSX SPRITE ICONS ===== */
+.qtsx-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-image: url('../images/qtsx_icon.svg');
+    background-repeat: no-repeat;
+    background-size: auto;
+    transition: all 0.2s;
+}
+
+/* Các tọa độ dưới đây là tạm thời, bạn cần lấy tọa độ chuẩn từ file CSS của công ty (nếu có) hoặc điều chỉnh lại */
+.icon-tong-quan {
+    background-position: -9px -10px;
+    width: 14px;
+    height: 12px;
+}
+
+.icon-don-hang {
+    background-position: -35px -9px;
+    width: 15px;
+    height: 15px;
+}
+
+.icon-ke-hoach {
+    background-position: -61px -9px;
+    width: 15px;
+    height: 15px;
+}
+
+.icon-dieu-phoi {
+    background-position: -87px -10px;
+    width: 14px;
+    height: 12px;
+}
+
+.icon-kiem-tra {
+    background-position: -113px -9px;
+    width: 14px;
+    height: 14px;
+}
+
+.icon-kho {
+    background-position: -87px -10px;
+    width: 14px;
+    height: 12px;
+}
+
+.icon-giao-viec {
+    background-position: -322px -9px;
+    width: 12px;
+    height: 14px;
+}
+
+.icon-gia-thanh {
+    background-position: -348px -9px;
+    width: 12px;
+    height: 14px;
+}
+
+.icon-thue {
+    background-position: -243px -149px;
+    width: 14px;
+    height: 14px;
+}
+
+.icon-truy-xuat {
+    background-position: -140px -89px;
+    width: 13px;
+    height: 15px;
+}
+
+.icon-bao-cao {
+    background-position: -217px -9px;
+    width: 14px;
+    height: 14px;
+}
+
+.icon-san-pham {
+    background-position: -139px -9px;
+    width: 14px;
+    height: 14px;
+}
+
+.icon-quy-trinh {
+    background-position: -165px -9px;
+    width: 14px;
+    height: 14px;
+}
+
+.icon-nang-luc {
+    background-position: -193px -9px;
+    width: 13px;
+    height: 15px;
+}
+
+.icon-danh-muc {
+    background-position: -243px -10px;
+    width: 14px;
+    height: 12px;
+}
+
+.icon-thiet-lap {
+    background-position: -269px -9px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Các icon trên Header (tọa độ tạm thời) */
+.icon-app-switcher {
+    background-image: url('../images/ba_cham.svg');
+    background-position: -3px -39px;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-chevron-down {
+    background-position: -63px -33px;
+    width: 10px;
+    height: 6px;
+}
+
+.icon-download {
+    display: inline-block;
+  	background: url('../images/qtsxicon2.svg') no-repeat -746px -38px;
+	width: 20px;
+	height: 20px;
+}
+
+.icon-cube {
+  	background: url('../images/hanghoa.svg') no-repeat -3px -2px;
+	width: 18px;
+	height: 20px;
+}
+
+.icon-user-plus {
+    	background: url('../images/iconthem.svg') no-repeat -1px -1px;
+	width: 23px;
+	height: 22px;
+}
+
+.icon-clock {
+    background-position: -555px -431px;
+    width: 18px;
+    height: 18px;
+}
+
+.icon-bell {
+    background-image: url('../images/ba_cham.svg');
+    background-position: -26px -38px;
+    width: 20px;
+    height: 21px;
+}
+
+.icon-question {
+    background-image: url('../images/ba_cham.svg');
+    background-position: -50px -38px;
+    width: 20px;
+    height: 20px;
+}
+
+.icon-ellipsis {
+    background: url('../images/qtsx_icon.svg') no-repeat -10px -430px;
+    width: 20px;
+    height: 20px;
+}
+
+.icon-book {
+    background: url('../images/ba_cham.svg') no-repeat -74px -36px;
+    width: 20px;
+    height: 22px;
+}
